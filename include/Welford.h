@@ -24,7 +24,7 @@ namespace math
 		//data update
 		void update(long double x)
 		{
-			count += 1;                 //Enter data (进入数据)
+			count += 1;                 //Enter data 
 			long double delta1 = x - mean ; //Translating new data minus average data yields the deviation (新数据 - 平均数据 得到偏差)
 			mean += delta1 / count;     // Data deviation -> Averaging deviation  (数据偏差 -> 平均化偏差)
 			long double delta2 = x - mean ; // Process new data(处理新数据)

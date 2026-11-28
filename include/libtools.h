@@ -39,7 +39,7 @@ namespace lib
 	concept number = std::is_arithmetic_v<T>;
 	template <typename T>
 	/*Must be a number*/
-	concept float_point = std::is_floating_point_v<T>;
+	concept is_float_point = std::is_floating_point_v<T>;
 	/* Must bool*/
 	template <typename T>
 	concept is_bool = std::same_as<std::remove_cv<T>, bool>;

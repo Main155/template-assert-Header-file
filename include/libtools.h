@@ -36,24 +36,54 @@ namespace lib
 	//=====================================
 	template <typename T>
 	/*Must be a number(必须为数字)*/
-	concept number = std::is_arithmetic_v<T>;
+	concept is_number = std::is_integral_v<T> || std::is_floating_point_v<T>;
+	template <typename T>
+	concept is_integral = std::is_integral_v<T>;
 	template <typename T>
 	/*Must be a number*/
 	concept is_float_point = std::is_floating_point_v<T>;
 	/* Must bool*/
 	template <typename T>
-	concept is_bool = std::same_as<std::remove_cv<T>, bool>;
+	concept is_bool = std::same_as<std::remove_cv_t<T>, bool>;
+	//Must 
+	template <typename T>
+	concept is_unsigned = std::is_unsigned_v<T>;
+	//pointer
+	template <typename T>
+	concept is_pointer = std::is_pointer_v<std::decay_t<T>>;
+	//array
+	template <typename T>
+	concept is_array = std::is_array_v<std::remove_cvref_t<T>>;
+	/* Unbounded array */
+	template <typename T>
+	concept is_unbounded_array = std::is_array_v<std::remove_cvref_t<T>> &&
+		std::extent_v<std::remove_cvref_t<T>> == 0;
+
+	template <typename T>
+	concept is_container = requires(T & t)
+	{
+		typename T::iterator;
+		typename T::value_type;
+		{ t.begin() } -> std::input_or_output_iterator;
+		{ t.end() } -> std::input_or_output_iterator;
+		{ t.size() } -> std::same_as<std::size_t>;
+		{ t.empty() } -> std::same_as<bool>;
+		{ t.clear() } -> std::same_as<void>;
+
+	};
 	//=====================================
 	template <typename T>
 	static void check_isinf_or_isnan(const T& data)
 	{
+		if (std::isnan(data))
+		{
+			std::cerr << "[DEBUG] Result is NaN\n";
+			throw std::runtime_error(" error : Abnormal result (NaN).");
+		}
 		if (std::isinf(data))
 		{
 			std::cerr << "[DEBUG] Product overflowed! Result is INF\n";
-		}
-		if (std::isinf(data) || std::isnan(data))//Check for overflow &&  underflow(检查是否溢出&&溢下)
-		{
-			throw std::runtime_error(" error : Abnormal result .");
+			throw std::runtime_error(" error : Abnormal result (INF).");
 		}
 	}
 }
